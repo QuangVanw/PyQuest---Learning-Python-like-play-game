@@ -1,0 +1,6 @@
+import type {GameRun} from "../features/game/simulation/types";
+export type Case = {input?: string; expected: string};
+export type Task = {title: string; prompt: string; starter: string; cases: Case[]; hint: string; solution: string; xp: number};
+export type Lesson = Task & {id: string; world: number; study?: {context:string;prior:string;guided:string;challenge:string;comparison:string;hints:[string,string,string]}; difficulty?: "Easy" | "Medium" | "Hard" | "Challenge"; goal: string; theory: string; mechanism: string; syntax: string; simple: string; example: string; lines: string[]; quiz: {question: string; choices: string[]; answer: number; why: string}; fill: [string,string,string]; bug: [string,string]; prediction: string; explanation: string; summary: string};
+export type Step = {line: number; variables: Record<string,string>; types: Record<string,{type:string;ref:number|null}>; stack: string[]; event: string};
+export type Result = {output: string; games?: GameRun[]; stderr?: string; runtimeFailed?: boolean; error?: string; tests?: {passed: boolean; output: string; stderr?: string; error?: string}[]; steps?: Step[]};
